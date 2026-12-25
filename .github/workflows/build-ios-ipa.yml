@@ -1,0 +1,48 @@
+name: Build Unsigned iOS IPA (For Sideloading)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies and sync iOS
+        run: |
+          npm install
+          npm run ios:sync
+
+      - name: Build unsigned .app archive
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: Package unsigned .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/PolVyapara.app
+          zip -r PolVyapara-unsigned.ipa Payload
+
+      - name: Upload PolVyapara-unsigned.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PolVyapara-unsigned-ipa
+          path: PolVyapara-unsigned.ipa
+          retention-days: 30

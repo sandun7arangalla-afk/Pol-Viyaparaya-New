@@ -1,0 +1,6 @@
+{
+  "name": "PolVyapara — Coconut Business Ledger",
+  "description": "Bilingual Sinhala and English coconut business ledger for purchases, multi-tier sales, transport and worker expenses with local device storage and Google Drive sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PolVyapara</string>
+    <string name="title_activity_main">PolVyapara</string>
+    <string name="package_name">com.sandunarangalla.polvyapara</string>
+    <string name="custom_url_scheme">com.sandunarangalla.polvyapara</string>
+</resources>
